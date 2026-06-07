@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG. EITA LASQUEIRA - Família de Hosts Kako Live</title>
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF9F1C; /* Terracota / Laranja Vibrante */
+            --secondary: #D4AF37; /* Gold Premium */
+            --dark-bg: #0B0C10; /* Fundo Principal */
+            --card-bg: #1F2833; /* Fundo de Cards */
+            --text-light: #F5F5F5;
+            --text-muted: #C5C6C7;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /*--- CONFIGURAÇÕES GERAIS ---*/
+        section {
+            padding: 80px 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-light);
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(239, 111, 6, 0.3);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(239, 111, 6, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /*--- NAVBAR ---*/
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /*--- HERO BANNER ---*/
+        #home {
+            min-height: 100vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 0.95)), 
+                        url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .hero-badge {
+            background: rgba(255, 159, 28, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 30%, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .hero-intro {
+            max-width: 800px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /*--- SOBRE A AGÊNCIA ---*/
+        .sobre-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sobre-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .parceria-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .mvv-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .mvv-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--primary);
+        }
+
+        .mvv-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .mvv-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .mvv-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /*--- KAKO LIVE ---*/
+        .kako-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .kako-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .kako-card {
+            background: rgba(31, 40, 51, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .kako-card:hover {
+            background: var(--card-bg);
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .kako-card i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .kako-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .kako-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /*--- GANHOS E COMPROMISSO ---*/
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .split-card {
+            background: linear-gradient(145deg, #1f2833, #151b23);
+            padding: 40px;
+            border-radius: 20px;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .split-card.compromisso {
+            border-top-color: var(--primary);
+        }
+
+        .split-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .split-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .split-card ul {
+            list-style: none;
+        }
+
+        .split-card ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-light);
+        }
+
+        .split-card ul li i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .nota-importante {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /*--- EQUIPE ---*/
+        .dona-section {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            background: linear-gradient(135deg, rgba(214, 175, 55, 0.1), rgba(255, 159, 28, 0.05));
+            border: 1px solid var(--secondary);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .dona-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #000;
+            box-shadow: 0 0 25px rgba(214, 175, 55, 0.4);
+            flex-shrink: 0;
+        }
+
+        .dona-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .dona-cargo {
+            color: var(--secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .dona-info p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .adm-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            color: var(--text-light);
+        }
+
+        .adms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .adm-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .adm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .adm-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: var(--primary);
+            border: 1px solid rgba(255, 159, 28, 0.3);
+        }
+
+        .adm-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .adm-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /*--- REGRAS E BENEFÍCIOS ---*/
+        .rb-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rb-box {
+            background: rgba(31, 40, 51, 0.4);
+            padding: 45px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .rb-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .regras-box h3 i { color: #ff4d4d; }
+        .beneficios-box h3 i { color: #2ecc71; }
+
+        .rb-list {
+            list-style: none;
+        }
+
+        .rb-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .rb-list li:last-child {
+            border-bottom: none;
+        }
+
+        .rb-list li i {
+            font-size: 1.1rem;
+        }
+
+        /*--- CONTATOS ---*/
+        .contatos-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .contatos-text {
+            margin-bottom: 35px;
+            color: var(--text-muted);
+        }
+
+        .whatsapp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.02);
+            background: #20ba5a;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /*--- CHATBOT ---*/
+        #chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        #chat-button {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: #000;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 159, 28, 0.5);
+            transition: var(--transition);
+        }
+
+        #chat-button:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        #chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: #151b23;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: var(--transition);
+        }
+
+        #chat-box.active {
+            transform: scale(1);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1f2833, #0b0c10);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header-info i {
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .chat-header-info h4 {
+            font-size: 1rem;
+        }
+
+        .chat-header-info span {
+            font-size: 0.75rem;
+            color: #2ecc71;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+        }
+
+        .msg.bot {
+            background: var(--card-bg);
+            color: var(--text-light);
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .msg.user {
+            background: var(--primary);
+            color: #000;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+            font-weight: 500;
+        }
+
+        .chat-options {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            max-height: 160px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chat-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        /*--- FOOTER ---*/
+        footer {
+            background: #060709;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /*--- ANIMAÇÕES ---*/
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        /*--- RESPONSIVIDADE (MEDIA QUERIES) ---*/
+        @media (max-width: 992px) {
+            .sobre-container, .split-section, .rb-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.4rem; }
+            .mvv-grid { grid-template-columns: 1fr; }
+            .dona-section { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background: var(--dark-bg);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            .nav-menu.active { left: 0; }
+            .menu-toggle { display: block; }
+            #chat-box { width: calc(100% - 40px); right: 20px; bottom: 100px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-fire-flame-curved"></i> AG. EITA <span>LASQUEIRA</span>
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#kako">Kako Live</a></li>
+            <li><a href="#funcionamento">Ganhos & Compromisso</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#regras">Regras</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </header>
+
+    <!-- 🏠 PÁGINA INICIAL (HERO BANNER) -->
+    <section id="home">
+        <div class="hero-badge">Agência Oficial</div>
+        <h1 class="hero-title">AG. EITA LASQUEIRA</h1>
+        <p class="hero-subtitle">"Mais do que uma agência, uma família de Hosts."</p>
+        <p class="hero-intro">
+            Seja bem-vindo ao portal oficial da AG. EITA LASQUEIRA. Aqui transformamos o seu talento em transmissões ao vivo em uma carreira sólida e reconhecida. Com a estrutura certa e o acolhimento de uma verdadeira família, seu crescimento é garantido.
+        </p>
+        <a href="#contato" class="btn-gradient">
+            <i class="fa-brands fa-whatsapp"></i> Fazer Parte da Família
+        </a>
+    </section>
+
+    <!-- 🌵 SOBRE A AGÊNCIA -->
+    <section id="sobre">
+        <h2 class="section-title">Sobre a Agência</h2>
+        <div class="sobre-container">
+            <div class="sobre-text">
+                <div class="parceria-tag">
+                    <i class="fa-solid fa-handshake"></i> Parceira Oficial Kako Live
+                </div>
+                <p>
+                    A <strong>AG. EITA LASQUEIRA</strong> nasceu com o propósito claro de acolher, guiar e impulsionar criadores de conteúdo que desejam se destacar no universo das transmissões ao vivo.
+                </p>
+                <p>
+                    Nosso foco primordial está no suporte contínuo ao Host. Entendemos que o início e a evolução dentro de uma plataforma digital exigem acompanhamento estratégico, técnico e, acima de tudo, humano. Aqui, você nunca estará sozinho.
+                </p>
+            </div>
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>Missão</h3>
+                    <p>Desenvolver o potencial máximo de nossos Hosts com suporte constante de alta qualidade.</p>
+                </div>
+                <div class="mvv-card">
+                    <i class="fa-solid fa-eye"></i>
+                    <h3>Visão</h3>
+                    <p>Ser reconhecida como a agência mais acolhedora, profissional e eficiente da Kako Live.</p>
+                </div>
+                <div class="mvv-card">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Valores</h3>
+                    <p>Respeito mútuo, transparência, união familiar, profissionalismo e foco no crescimento mútuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 O QUE É A KAKO LIVE? -->
+    <section id="kako" style="background-color: rgba(255,255,255,0.01);">
+        <h2 class="section-title">O que é a Kako Live?</h2>
+        <p class="kako-intro">
+            A Kako Live é uma plataforma de streaming moderna e global que conecta influenciadores e criadores diretamente ao seu público em tempo real, gerando oportunidades reais de carreira e monetização.
+        </p>
+        <div class="kako-grid">
+            <div class="kako-card">
+                <i class="fa-solid fa-id-card-clip"></i>
+                <h3>O que são Hosts?</h3>
+                <p>Hosts são os streamers oficiais credenciados e agenciados pela plataforma. São a alma do aplicativo, comandando transmissões exclusivas e interagindo com comunidades.</p>
+            </div>
+            <div class="kako-card">
+                <i class="fa-solid fa-video"></i>
+                <h3>Transmissões ao Vivo</h3>
+                <p>Ferramenta de altíssima qualidade onde o Host expõe seu talento, conversa, canta, dança ou simplesmente compartilha o seu dia a dia com milhares de espectadores simultâneos.</p>
+            </div>
+            <div class="kako-card">
+                <i class="fa-solid fa-gift"></i>
+                <h3>Presentes Virtuais</h3>
+                <p>A audiência pode enviar mimos e presentes virtuais animados em tempo real como forma de prestigiar o trabalho do Host. Esses presentes acumulam pontos convertidos em retorno financeiro.</p>
+            </div>
+            <div class="kako-card">
+                <i class="fa-solid fa-trophy"></i>
+                <h3>Batalhas PK</h3>
+                <p>Competições eletrizantes e oficiais entre dois Hosts em tempo real. Quem receber mais apoio e engajamento do público vence. Eventos cruciais para o crescimento e diversão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 💰 COMO FUNCIONAM OS GANHOS? & ⏰ COMPROMISSO -->
+    <section id="funcionamento">
+        <div class="split-section">
+            <!-- Ganhos -->
+            <div class="split-card">
+                <h3><i class="fa-solid fa-wallet" style="color: var(--secondary);"></i> Como funcionam os ganhos?</h3>
+                <p>A monetização dentro da Kako Live é direta e proporcional ao seu desempenho:</p>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Recebimento de presentes virtuais enviados pelos seus fãs e espectadores durante as transmissões ao vivo.</li>
+                    <li><i class="fa-solid fa-check"></i> Bônus e recompensas exclusivas por metas atingidas em eventos internos e batalhas de equipe.</li>
+                </ul>
+                <div class="nota-importante">
+                    <i class="fa-solid fa-circle-info"></i> <strong>Aviso Importante:</strong> A agência não faz promessas de ganhos fáceis ou garantidos. Seus resultados financeiros dependem exclusivamente da sua dedicação, assiduidade nas lives, engajamento genuíno com o público e estrito cumprimento das diretrizes da plataforma.
+                </div>
+            </div>
+            <!-- Compromisso -->
+            <div class="split-card compromisso">
+                <h3><i class="fa-solid fa-hourglass-half" style="color: var(--primary);"></i> Compromisso dos Hosts</h3>
+                <p>Para construir uma carreira sólida e usufruir dos bônus máximos, o Host deve manter a constância:</p>
+                <ul>
+                    <li><i class="fa-solid fa-calendar-days"></i> <strong>Frequência Absoluta:</strong> Cumprimento da escala de dias ativos exigida para validação mensal de seu contrato.</li>
+                    <li><i class="fa-solid fa-clock"></i> <strong>Tempo de Live:</strong> Manutenção de transmissões consistentes com tempo diário de qualidade para reter o público.</li>
+                    <li><i class="fa-solid fa-comments"></i> <strong>Interação de Qualidade:</strong> Conversar ativamente, acolher e engajar cada novo espectador que entrar na sua live.</li>
+                    <li><i class="fa-solid fa-star"></i> <strong>Participação em Eventos:</strong> Presença ativa em PKs Oficiais e ativações promovidas tanto pela agência quanto pela Kako Live.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 👑 EQUIPE DA AGÊNCIA -->
+    <section id="equipe">
+        <h2 class="section-title">Equipe da Agência</h2>
+        
+        <!-- Dona da Agência -->
+        <div class="dona-section">
+            <div class="dona-avatar">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <div class="dona-info">
+                <h3>Silvana Prado</h3>
+                <span class="dona-cargo">Fundadora & CEO</span>
+                <p>"A diva Silvana Prado é a fundadora e dona da AG. EITA LASQUEIRA. Sua liderança, dedicação e compromisso ajudam diariamente no crescimento dos Hosts e no fortalecimento da agência."</p>
+            </div>
+        </div>
+
+        <!-- Administradores -->
+        <h3 class="adm-title">Nossos Administradores</h3>
+        <div class="adms-grid">
+            <div class="adm-card">
+                <div class="adm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>ADM Denisia</h4>
+                <p>Responsável pelo acolhimento, suporte técnico e acompanhamento individual dos Hosts.</p>
+            </div>
+            <div class="adm-card">
+                <div class="adm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>ADM Antonia</h4>
+                <p>Auxilia os Hosts nas demandas diárias e oferece orientação constante de postura e conteúdo.</p>
+            </div>
+            <div class="adm-card">
+                <div class="adm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>ADM Karina</h4>
+                <p>Responsável direta pela organização interna, agendamentos e comunicação da agência.</p>
+            </div>
+            <div class="adm-card">
+                <div class="adm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>ADM Badarovisk</h4>
+                <p>Atua diretamente no incentivo ao crescimento profissional e desenvolvimento dos novos talentos.</p>
+            </div>
+            <div class="adm-card">
+                <div class="adm-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>ADM Gonçalo</h4>
+                <p>Auxilia de prontidão os membros da agência e monitora de perto sua evolução nas lives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📋 REGRAS E 🎁 BENEFÍCIOS -->
+    <section id="regras" style="background-color: rgba(0,0,0,0.1);">
+        <div class="rb-container">
+            <!-- Regras -->
+            <div class="rb-box regras-box">
+                <h3><i class="fa-solid fa-scale-balanced"></i> Regras da Agência</h3>
+                <ul class="rb-list">
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Respeitar obrigatoriamente todos os membros da equipe e parceiros.</li>
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Manter um ambiente saudável, leve e construtivo nas dependências digitais.</li>
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Seguir à risca todas as diretrizes e termos de uso da Kako Live.</li>
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Evitar qualquer tipo de conflitos públicos ou discussões desnecessárias.</li>
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Representar a bandeira da agência com altíssimo profissionalismo.</li>
+                    <li><i class="fa-solid fa-circle-dot" style="color: #ff4d4d;"></i> Colaborar integralmente com a equipe administrativa para resoluções internas.</li>
+                </ul>
+            </div>
+            <!-- Benefícios -->
+            <div class="rb-box beneficios-box">
+                <h3><i class="fa-solid fa-award"></i> Benefícios de Estar Conosco</h3>
+                <ul class="rb-list">
+                    <li><i class="fa-solid fa-circle-check" style="color: #2ecc71;"></i> Suporte prioritário e humanizado diretamente com o time de ADMs.</li>
+                    <li><i class="fa-solid fa-circle-check" style="color: #2ecc71;"></i> Orientação estratégica personalizada para alavancar seu crescimento.</li>
+                    <li><i class="fa-solid fa-circle-check" style="color: #2ecc71;"></i> Ambiente altamente acolhedor que trata você como parte da família.</li>
+                    <li><i class="fa-solid fa-circle-check" style="color: #2ecc71;"></i> Acompanhamento tático em batalhas PK e engajamento de eventos.</li>
+                    <li><i class="fa-solid fa-circle-check" style="color: #2ecc71;"></i> Desenvolvimento progressivo de sua marca e imagem dentro do app.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📱 CONTATOS -->
+    <section id="contato">
+        <h2 class="section-title">Fale Conosco</h2>
+        <div class="contatos-container">
+            <p class="contatos-text">
+                Pronto para dar o próximo passo rumo ao sucesso? Entre em contato direto com a nossa gerência ou suporte via WhatsApp agora mesmo e solicite sua avaliação.
+            </p>
+            <div class="whatsapp-buttons">
+                <a href="https://wa.me/5514981223858?text=Ol%C3%A1%20Silvana,%20gostaria%20de%20entrar%20para%20a%20Ag%C3%AAncia%20Eita%20Lasqueira!" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> Falar com Silvana Prado <span>(Dona da Agência)</span>
+                </a>
+                <a href="https://wa.me/5518998070717?text=Ol%C3%A1%20ADM%20Denisia,%20gostaria%20de%20suporte%20sobre%20a%20Ag%C3%AAncia%20Eita%20Lasqueira!" target="_blank" class="btn-whatsapp" style="background-color: #128C7E;">
+                    <i class="fa-brands fa-whatsapp"></i> Falar com ADM Denisia <span>(Suporte & Acolhimento)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🤖 ASSISTENTE VIRTUAL (CHATBOT) -->
+    <div id="chat-widget">
+        <div id="chat-button">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+        <div id="chat-box">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <h4>Suporte Lasqueira</h4>
+                        <span><i class="fa-solid fa-circle"></i> Online</span>
+                    </div>
+                </div>
+                <div class="chat-close" id="chat-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg bot">
+                    Olá! Sou o Assistente Virtual da AG. EITA LASQUEIRA. Como posso te ajudar hoje? Escolha uma das opções abaixo:
+                </div>
+            </div>
+            <div class="chat-options" id="chat-options">
+                <!-- Inseridos dinamicamente via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AG. EITA LASQUEIRA. Todos os direitos reservados. Parceira oficial Kako Live.</p>
+    </footer>
+
+    <!-- INTERAÇÕES JAVASCRIPT -->
+    <script>
+        // MENU MOBILE
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if(navMenu.classList.contains('active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // CHATBOT E SEUS DADOS
+        const chatButton = document.getElementById('chat-button');
+        const chatBox = document.getElementById('chat-box');
+        const chatClose = document.getElementById('chat-close');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatOptions = document.getElementById('chat-options');
+
+        const botData = {
+            1: {
+                pergunta: "O que é a AG. EITA LASQUEIRA?",
+                resposta: "Somos uma agência parceira oficial da plataforma Kako Live, focada no acolhimento, suporte e desenvolvimento profissional de Hosts (streamers). Nosso lema é ser mais que uma agência: somos uma verdadeira família!"
+            },
+            2: {
+                pergunta: "O que é a Kako Live?",
+                resposta: "A Kako Live é uma plataforma global de streaming de vídeo ao vivo. Nela, criadores de conteúdo (Hosts) fazem transmissões reais, jogam batalhas PK, ganham presentes virtuais dos fãs e monetizam seu talento."
+            },
+            3: {
+                pergunta: "Quem é Silvana Prado?",
+                resposta: "A diva Silvana Prado é a fundadora e dona da AG. EITA LASQUEIRA. É ela quem lidera nossa equipe com dedicação máxima e compromisso com o crescimento de cada Host."
+            },
+            4: {
+                pergunta: "Quem são os administradores?",
+                resposta: "Nossa equipe de ADMs conta com: Denisia (Acolhimento/Suporte), Antonia (Orientação diária), Karina (Organização/Comunicação), Badarovisk (Incentivo/Crescimento) e Gonçalo (Acompanhamento e evolução)."
+            },
+            5: {
+                pergmenta: "Como funcionam os ganhos?",
+                resposta: "Os Hosts ganham pontos através dos presentes virtuais enviados pelo público durante as lives. Os ganhos finais variam de acordo com sua frequência, dedicação diária e engajamento da sua audiência."
+            },
+            6: {
+                pergunta: "Como entrar na agência?",
+                resposta: "É simples! Basta ir até o fim da nossa página na seção 'Fale Conosco' e clicar em um dos botões para falar diretamente com a Silvana Prado ou com a ADM Denisia via WhatsApp."
+            },
+            7: {
+                pergunta: "Quais são as regras?",
+                resposta: "Nossas regras principais exigem: Respeito absoluto a todos os membros, manutenção de um ambiente saudável, seguir os termos da Kako Live e agir com extremo profissionalismo."
+            },
+            8: {
+                pergunta: "Benefícios da agência.",
+                resposta: "Oferecemos suporte humano individualizado, dicas estratégicas de crescimento, acompanhamento em eventos oficiais da plataforma e uma comunidade unida para você nunca se sentir sozinho."
+            }
+        };
+
+        // Alternar abertura do chat
+        chatButton.addEventListener('click', () => {
+            chatBox.classList.toggle('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatBox.classList.remove('active');
+        });
+
+        // Carregar opções de perguntas
+        function carregarOpcoes() {
+            chatOptions.innerHTML = '';
+            Object.keys(botData).forEach(key => {
+                const btn = document.createElement('button');
+                btn.className = 'chat-btn';
+                btn.innerText = botData[key].pergunta;
+                btn.onclick = () => enviarMensagem(key);
+                chatOptions.appendChild(btn);
+            });
+        }
+
+        // Fluxo de resposta do chat
+        function enviarMensagem(key) {
+            // Mensagem do usuário
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.innerText = botData[key].pergunta;
+            chatMessages.appendChild(userMsg);
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Resposta do Bot (Simulação de digitação leve)
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'msg bot';
+                botMsg.innerText = botData[key].resposta;
+                chatMessages.appendChild(botMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 400);
+        }
+
+        // Inicializar opções do chatbot
+        carregarOpcoes();
+    </script>
+</body>
+</html>
